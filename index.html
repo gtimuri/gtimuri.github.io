@@ -68,7 +68,7 @@
                     </span>
                 </div>
                 <div class="col-xl-6 d-block text-end">
-                    <div class="d-flex justify-content-end">
+                    <div class="d-flex justify-content-end align-items-center">
                         <div class="pe-3">
                             <ul class="list-inline mt-3 me-4">
                                 <li class="list-inline-item me-3">
@@ -98,16 +98,18 @@
                             </ul>
                         </div>
                         <div class="pe-3">
-                            <div class="custom-lang-switcher">
+                            <div class="custom-lang-switcher mt-3">
                                 <a href="index.html" class="active">EN</a>
                                 <span>/</span>
                                 <a href="ru.html">RU</a>
                             </div>
                         </div>
-                        <div>
-                            <a href="mailto:gildeev@me.com" target="_blank"
-                               class="btn btn-link-effect-1 text-3 mt-3 p-relative top-2 btn-link-underline-1 px-0 py-0 bg-transparent bg-color-before-dark border-0 text-color-light font-weight-semi-bold text-decoration-none">Email
-                                me <img width="25" height="25" src="img/demos/personal-portfolio-2/svg/arrow.svg" alt=""/></a>
+                        <div class="ms-3">
+                            <button type="button" onclick="copyEmail(this, 'en')"
+                                    class="btn btn-outline btn-light btn-sm text-2 font-weight-semi-bold rounded-1 px-3 py-1 mt-3 text-uppercase"
+                                    title="Click to copy gildeev@me.com">
+                                <i class="far fa-copy me-1"></i> <span class="copy-label">Copy email</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -240,6 +242,8 @@
                             <ul class="nav nav-pills sort-source sort-source-style-3" data-sort-id="portfolio"
                                 data-option-key="filter" data-plugin-options="{'layoutMode': 'packery', 'filter': '*'}">
                                 <li class="nav-item active" data-option-value="*"><a class="nav-link text-2-5 text-uppercase active" href="#">Show All</a></li>
+                                <li class="nav-item" data-option-value=".unity"><a class="nav-link text-2-5 text-uppercase" href="#">Unity</a></li>
+                                <li class="nav-item" data-option-value=".hobby"><a class="nav-link text-2-5 text-uppercase" href="#">Hobby</a></li>
                                 <li class="nav-item" data-option-value=".research"><a class="nav-link text-2-5 text-uppercase" href="#">Research</a></li>
                                 <li class="nav-item" data-option-value=".web"><a class="nav-link text-2-5 text-uppercase" href="#">Web</a></li>
                                 <li class="nav-item" data-option-value=".devops"><a class="nav-link text-2-5 text-uppercase" href="#">DevOps</a></li>
@@ -248,8 +252,35 @@
                             <div class="sort-destination-loader sort-destination-loader-showing mt-4 pt-2">
                                 <div class="row portfolio-list sort-destination g-3" data-sort-id="portfolio">
 
+                                    <!-- Catacomb Siege -->
+                                    <div class="col-sm-6 col-lg-4 isotope-item unity hobby">
+                                        <a href="https://github.com/gtimuri/CatacombSiege" target="_blank" class="text-decoration-none">
+                                            <div class="card bg-dark border border-secondary h-100 custom-project-card">
+                                                <div class="card-body p-4">
+                                                    <h5 class="text-light font-weight-bold mb-2">Catacomb Siege</h5>
+                                                    <p class="text-light opacity-6 text-2 mb-0">Unity 2D / Extenject / Addressables / DOTween</p>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <!-- Fantasy and Friends -->
+                                    <div class="col-sm-6 col-lg-4 isotope-item web hobby">
+                                        <a href="https://fantasy-friends-app-eight.vercel.app/" target="_blank" class="text-decoration-none">
+                                            <div class="card bg-dark border border-secondary h-100 custom-project-card">
+                                                <div class="card-body p-4">
+                                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                                        <h5 class="text-light font-weight-bold mb-0">Fantasy and Friends</h5>
+                                                        <i class="fas fa-external-link-alt text-light opacity-5 text-2"></i>
+                                                    </div>
+                                                    <p class="text-light opacity-6 text-2 mb-0">Next.js / Supabase / Vercel / RapidAPI Football</p>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+
                                     <!-- AR-SandBox-Game -->
-                                    <div class="col-sm-6 col-lg-4 isotope-item research">
+                                    <div class="col-sm-6 col-lg-4 isotope-item research unity">
                                         <a href="https://github.com/gtimuri/AR-SandBox-Game" target="_blank" class="text-decoration-none">
                                             <div class="card bg-dark border border-secondary h-100 custom-project-card">
                                                 <div class="card-body p-4">
@@ -261,7 +292,7 @@
                                     </div>
 
                                     <!-- CameraFilter (VR Data Viz) -->
-                                    <div class="col-sm-6 col-lg-4 isotope-item research">
+                                    <div class="col-sm-6 col-lg-4 isotope-item research unity">
                                         <a href="https://github.com/gtimuri/CameraFilter" target="_blank" class="text-decoration-none">
                                             <div class="card bg-dark border border-secondary h-100 custom-project-card">
                                                 <div class="card-body p-4">
@@ -345,7 +376,7 @@
                         <div class="col">
                             <h3 class="mb-5">Education</h3>
                             <div class="owl-carousel nav-outside nav-style-1 nav-dark nav-arrows-thin nav-font-size-lg custom-carousel-box-shadow-1 mb-0 d-flex justify-content-around"
-                                 data-plugin-options="{'responsive': {'0': {'items': 1}, '479': {'items': 1}, '768': {'items': 2}, '979': {'items': 2}, '1199': {'items': 2}}, 'autoplay': false, 'dots': false, 'nav': true, 'loop': false, 'margin': 15, 'stagePadding': '75'}">
+                                 data-plugin-options="{'responsive': {'0': {'items': 1}, '479': {'items': 1}, '768': {'items': 2}, '979': {'items': 2}, '1199': {'items': 3}}, 'autoplay': false, 'dots': false, 'nav': true, 'loop': false, 'margin': 15, 'stagePadding': '75'}">
 
                                 <div>
                                     <div class="card">
@@ -568,6 +599,29 @@
 
 <!-- Examples -->
 <script src="js/examples/examples.animations.js"></script>
+
+<script>
+function copyEmail(btn, lang) {
+    const email = 'gildeev@me.com';
+    const label = btn.querySelector('.copy-label');
+    const icon = btn.querySelector('i');
+    const originalText = label.innerText;
+
+    navigator.clipboard.writeText(email).then(() => {
+        label.innerText = lang === 'ru' ? 'Скопировано!' : 'Copied!';
+        icon.className = 'fas fa-check me-1';
+        btn.classList.replace('btn-outline', 'btn-primary');
+
+        setTimeout(() => {
+            label.innerText = originalText;
+            icon.className = 'far fa-copy me-1';
+            btn.classList.replace('btn-primary', 'btn-outline');
+        }, 2000);
+    }).catch(() => {
+        prompt(lang === 'ru' ? 'Почта:' : 'Email:', email);
+    });
+}
+</script>
 
 </body>
 </html>
